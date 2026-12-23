@@ -1,0 +1,175 @@
+/* Hallmark · shape: scroll story, from the user's reference (pin "Mobile House Website") · genre: editorial · theme: brand · brand: Studio Camileri (spec 2026-12-23, brand guidelines PDF)
+ * paper: near white · accent: petrolio #2b6170 · display: Sora · body: Sora · hero: the wordmark set into the notched corner of the photograph · nav: logo, one line, three links, fixed · footer: the opening returns with the farmhouse · signature: the exploded house, one part per sector of the logo
+ * axes: light/geometric-sans/cool · posture: brand colour blocks, one per sector · imagery: user 2, library 5, natural · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: R, many moves; kept to three the reference asks for: collapse, flip, explode */
+/* waive 80: the house is an axonometric diagram of the studio's four sectors, requested through the reference */
+/* waive 26b: no form controls on the page */
+@import url("./tokens.css");
+@import url("./base.css");
+
+.larghezza { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.colonne { display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); column-gap: var(--gap-columns); }
+h2 { max-width: none; text-transform: uppercase; }
+.salta { position: fixed; left: var(--space-md); top: var(--space-md); z-index: var(--z-tooltip); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); transform: translateY(-200%); }
+.salta:focus-visible { transform: none; }
+
+section[id] { scroll-margin-top: 80px; }
+
+/* Testata */
+.testata { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); }
+.testata .colonne { grid-template-columns: minmax(0, 37fr) minmax(0, 38fr) minmax(0, 25fr); align-items: center; height: 80px; }
+.marchio { justify-self: start; }
+.logo { width: 152px; height: auto; }
+.c-petrolio { fill: var(--color-petrolio); } .c-grigioverde { fill: var(--color-grigioverde); } .c-salvia { fill: var(--color-salvia); } .c-oliva { fill: var(--color-oliva); }
+.motto { font-size: var(--text-sm); line-height: 1.4; max-width: 32ch; }
+.testata nav { display: flex; justify-content: flex-end; gap: var(--space-lg); }
+.testata nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-sm); text-decoration: none; }
+.testata nav a:hover { text-decoration: underline; }
+
+/* Foto a linguetta */
+.taglio { position: relative; margin: 0; }
+.forma { height: 100%; border-radius: 12px; }
+
+/* Apertura */
+.apertura { display: flex; flex-direction: column; height: calc(100svh - 80px); min-height: 540px; padding-top: var(--space-sm); }
+.copertina { position: relative; flex: 1; min-height: 0; }
+.grande { height: 100%; }
+.nome { position: absolute; left: 0; top: 0; z-index: 2; width: 74%; height: calc((min(100vw, var(--container)) - 2 * var(--gutter)) * 0.74 * 0.2 + var(--space-md)); perspective: 900px; }
+.lt { position: absolute; left: calc(var(--l) * 0.96); width: calc(var(--w) * 0.96); top: 0; transform-origin: 50% 0; }
+.lt svg { width: 100%; height: auto; overflow: visible; }
+.sotto-copertina { grid-template-columns: minmax(0, 37fr) minmax(0, 38fr) minmax(0, 25fr); align-items: center; padding-block: var(--space-lg); }
+.sotto-copertina h1 { font-size: var(--text-title); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.sotto-copertina p { max-width: 38ch; line-height: 1.45; }
+.btn { justify-self: end; display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius-ui); background: var(--color-ink); color: var(--color-paper); font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-petrolio); }
+.btn:active { background: var(--color-ink-2); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* Titoli che si ribaltano */
+.r { display: block; perspective: 700px; }
+.ri { display: block; transform-origin: 50% 0; }
+
+.manifesto { padding-block: var(--section-gap) var(--section-gap-l); }
+.spezzato { display: grid; font-size: var(--text-split); line-height: 1.12; }
+.spezzato .sx { justify-self: start; }
+.spezzato .dx { justify-self: end; text-align: right; margin-top: -1.12em; }
+
+/* Coppia di foto */
+.coppia { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); gap: var(--gap-columns); height: min(88svh, 860px); }
+.coppia .da-sx { height: 90%; }
+.coppia .da-dx { height: 90%; margin-top: 8%; }
+
+.approccio { padding-block: var(--section-gap) var(--section-gap-s); }
+.icone { display: flex; gap: var(--space-xs); }
+.icone span { width: 32px; height: 32px; }
+.k-architettura { color: var(--color-petrolio); --colore: var(--color-petrolio); } .k-edilizia { color: var(--color-grigioverde); --colore: var(--color-grigioverde); } .k-ambiente { color: var(--color-salvia); --colore: var(--color-salvia); } .k-sostenibilita { color: var(--color-oliva); --colore: var(--color-oliva); }
+.grande-testo { max-width: 32ch; font-size: clamp(1.375rem, 1.9vw + 0.5rem, 2.25rem); line-height: 1.35; letter-spacing: -0.02em; }
+
+/* La casa smontata */
+.smontata { height: 420svh; }
+.scena { position: sticky; top: 80px; height: calc(100svh - 80px); display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); gap: var(--gap-columns); align-items: center; }
+.indice { position: relative; z-index: 2; display: grid; gap: var(--space-xl); }
+.indice h2 { font-size: clamp(1.75rem, 2.3vw + 0.5rem, 2.75rem); line-height: 1.1; max-width: 14ch; }
+.indice ul { list-style: none; margin: 0; padding: 0; max-width: 400px; }
+.pezzo button { display: grid; width: 100%; min-height: 64px; padding: var(--space-sm) 0; border: 0; border-bottom: 1px solid var(--color-rule); background: none; color: var(--color-muted); font-size: var(--text-lg); line-height: 1.35; text-align: left; cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
+.pezzo .cosa { font-size: var(--text-sm); }
+.pezzo.on button { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+.pezzo button:hover { color: var(--color-ink); }
+.pezzo button:active { color: var(--color-petrolio); }
+.pezzo button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.modello { height: 100%; min-height: 0; padding-block: var(--space-md); }
+.casa { --e: 1; width: 100%; height: 100%; overflow: visible; }
+.pz { transform: translate(calc(var(--dx) * var(--e)), calc(var(--dy) * var(--e))); }
+.pz path, .pz circle { stroke: var(--color-ink-2); stroke-width: 0.035; stroke-linejoin: round; stroke-linecap: round; transition: fill var(--dur-long) var(--ease-out); }
+.pz .f { fill: var(--color-paper); } .pz .v { fill: var(--color-scena); } .pz .l { fill: none; } .pz .s { stroke: var(--color-rule); }
+.p-architettura { --colore: var(--color-petrolio); } .p-edilizia { --colore: var(--color-grigioverde); } .p-ambiente { --colore: var(--color-salvia); } .p-sostenibilita { --colore: var(--color-oliva); }
+.pz.on .f { fill: color-mix(in oklab, var(--colore) 55%, var(--color-paper)); } .pz.on .v { fill: var(--colore); }
+.filo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; overflow: visible; }
+.filo path { fill: none; stroke: var(--color-ink); stroke-width: 1; stroke-dasharray: 3 4; } .filo circle { fill: var(--color-ink); }
+
+/* Schede a cartella */
+.settori { padding-block: var(--section-gap) var(--section-gap-l); }
+.col-2 { grid-column: 2; }
+.schede { list-style: none; margin: var(--space-2xl) auto 0; padding: 0 var(--gutter) var(--space-xs); max-width: var(--container); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(290px, 34%); gap: var(--gap-columns); align-items: start; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: thin; }
+.schede:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.scheda { height: 540px; scroll-snap-align: start; }
+.s-edilizia, .s-ambiente { height: 440px; }
+.scheda .forma { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: var(--space-sm); padding: 92px var(--space-lg) var(--space-lg); background: var(--fondo); color: var(--testo); }
+.scheda h3 { font-size: var(--text-section); font-weight: 400; text-transform: none; font-size: clamp(1.75rem, 2.2vw + 0.25rem, 2.5rem); }
+.scheda p { max-width: 24ch; font-size: 1.25rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
+.scheda svg { align-self: end; justify-self: start; width: 150px; color: var(--segno); }
+.s-edilizia .forma, .s-ambiente .forma { padding: var(--space-lg) var(--space-lg) var(--space-lg); }
+.s-edilizia svg, .s-ambiente svg { justify-self: end; width: 26%; }
+.s-architettura { --fondo: var(--color-petrolio); --segno: var(--color-salvia); --testo: var(--color-on-dark); }
+.s-edilizia { --fondo: var(--color-oliva); --segno: var(--color-grigioverde); --testo: var(--color-ink); }
+.s-ambiente { --fondo: var(--color-salvia); --segno: var(--color-petrolio); --testo: var(--color-ink-forte); }
+.s-sostenibilita { --fondo: var(--color-grigioverde); --segno: var(--color-oliva); --testo: var(--color-on-dark); }
+
+/* Parole */
+.lavoro { padding-top: var(--space-4xl); }
+.lavoro ul { list-style: none; margin: 0; padding: 0; }
+.parola { position: relative; display: grid; grid-template-columns: minmax(0, 37fr) minmax(0, 63fr); column-gap: var(--gap-columns); align-items: end; padding-block: var(--space-xl) var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+.parola p { max-width: 28ch; padding-bottom: var(--space-sm); color: var(--color-ink-2); }
+.parola h2 { font-size: var(--text-parola); line-height: 1; color: var(--color-ink); transition: color var(--dur-short) var(--ease-out); }
+.js .parola:not(.on) h2 { color: var(--color-spento); }
+.tessera { position: absolute; right: 0; bottom: var(--space-md); z-index: 2; width: 21%; aspect-ratio: 4 / 5; border-radius: 12px; }
+.js .tessera { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.js .parola.on .tessera { opacity: 1; transform: none; }
+
+/* Contatti */
+.contatti { padding-block: var(--section-gap-l) var(--section-gap); align-items: stretch; }
+.contatti .taglio { aspect-ratio: 4 / 5; }
+.recapiti { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2xl); padding-left: var(--space-2xl); }
+.recapiti h2 { font-size: var(--text-split); line-height: 1.08; }
+.dati > p { font-size: var(--text-title); font-weight: 600; margin-bottom: var(--space-md); }
+.dati dl { margin: 0; }
+.dati dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: baseline; padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); }
+.dati dt { color: var(--color-ink-2); } .dati dd { margin: 0; font-size: var(--text-lg); overflow-wrap: anywhere; }
+.dati a:hover { color: var(--color-petrolio); }
+
+/* Piede: si torna all'apertura */
+.piede { padding-bottom: var(--space-lg); }
+.piede .copertina { height: min(80svh, 760px); }
+.legale { padding-top: var(--space-lg); font-size: var(--text-xs); color: var(--color-ink-2); }
+.legale p { max-width: 75ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .apertura .lt svg { animation: entra 700ms var(--ease-out) both; animation-delay: calc(var(--i) * 45ms); transform-origin: 50% 0; }
+}
+@keyframes entra { from { transform: rotateX(-88deg); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .smontata { height: auto; } .scena { position: relative; top: 0; } .js .tessera { transform: none; transition: none; } .apertura .lt svg { animation: none; } }
+
+@media (max-width: 60rem) {
+  .motto { display: none; }
+  .testata .colonne { grid-template-columns: auto minmax(0, 1fr); height: 72px; }
+  .sotto-copertina { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-sm); }
+  .sotto-copertina h1 { grid-column: 1 / -1; }
+  .scena { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0; top: 72px; height: calc(100svh - 72px); padding-block: var(--space-md); }
+  .indice { display: contents; }
+  .indice h2 { position: absolute; top: var(--space-md); left: var(--gutter); }
+  .modello { grid-row: 1; padding-top: 88px; }
+  .indice ul { grid-row: 2; max-width: none; }
+  .pezzo button { min-height: 48px; padding: var(--space-xs) 0; font-size: var(--text-md); }
+  .recapiti { padding-left: var(--space-lg); }
+}
+@media (max-width: 40rem) {
+  .logo { width: 144px; }
+  .apertura .forma img { object-position: 82% 50% !important; }
+  .testata nav a:not(:last-child) { display: none; }
+  .apertura { height: calc(100svh - 72px); min-height: 520px; }
+  .nome { width: 84%; height: calc((100vw - 2 * var(--gutter)) * 0.84 * 0.2 + var(--space-sm)); }
+  .sotto-copertina { grid-template-columns: minmax(0, 1fr); } .btn { justify-self: stretch; justify-content: center; margin-top: var(--space-xs); }
+  .spezzato { font-size: 9vw; } .spezzato .dx { margin-top: 0; }
+  .coppia { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .coppia .da-sx, .coppia .da-dx { height: auto; aspect-ratio: 1; margin: 0; } .coppia .da-dx { aspect-ratio: 5 / 4; }
+  .approccio, .contatti { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+  .settori .colonne { grid-template-columns: minmax(0, 1fr); } .col-2 { grid-column: 1; }
+  .schede { grid-auto-columns: 82%; }
+  .parola { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-sm); padding-block: var(--space-lg); }
+  .parola p { order: 2; max-width: 22ch; padding: 0; } .parola h2 { font-size: 10.5vw; }
+  .tessera { width: 26%; bottom: var(--space-sm); }
+  .recapiti { padding-left: 0; } .recapiti h2 { font-size: 11vw; }
+  .dati dl > div { grid-template-columns: minmax(0, 1fr); }
+  .piede .copertina { height: 62svh; }
+  .legale { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+}
